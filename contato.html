@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fraunces:opsz,wght@9..144,500..700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=18">
-<script defer src="assets/js/site.js?v=18"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=19">
+<script defer src="assets/js/site.js?v=19"></script>
 </head>
 <body data-tema="papel">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -57,7 +57,14 @@
     </fieldset>
     <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
     <label class="campo"><span>Empresa ou marca <em>(opcional)</em></span><input name="empresa" autocomplete="organization"></label>
-    <label class="campo"><span>Seu WhatsApp ou e-mail, para eu te responder</span><input name="contato" autocomplete="email" inputmode="email" required></label>
+    <fieldset class="campo tel">
+      <legend>Seu WhatsApp, para eu te responder</legend>
+      <div class="tel-linha">
+        <label><span class="sr">DDD</span><input name="ddd" inputmode="numeric" autocomplete="tel-area-code" maxlength="2" placeholder="DDD" aria-label="DDD" required></label>
+        <label><span class="sr">Número</span><input name="numero" inputmode="numeric" autocomplete="tel-local" maxlength="10" placeholder="99999-9999" aria-label="Número" required></label>
+      </div>
+    </fieldset>
+    <label class="campo"><span>Seu e-mail <em>(opcional)</em></span><input name="email" type="email" autocomplete="email"></label>
     <label class="hp" aria-hidden="true"><span>Não preencha</span><input name="site" tabindex="-1" autocomplete="off"></label>
     <label class="campo"><span>Conte um pouco sobre o projeto</span><textarea name="msg" rows="4" placeholder="Ex.: quero organizar o Instagram da minha loja e lançar uma campanha em março."></textarea></label>
     <p class="erro" role="alert" hidden></p>

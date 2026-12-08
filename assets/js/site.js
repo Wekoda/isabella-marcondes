@@ -141,6 +141,11 @@
   if (fm) {
     const erro = $('.erro', fm);
     const t0 = Date.now();
+    const dddIn = fm.elements.ddd, numIn = fm.elements.numero;
+    if (dddIn && numIn) {
+      dddIn.addEventListener('input', () => { dddIn.value = dddIn.value.replace(/\D/g, '').slice(0, 2); if (dddIn.value.length === 2) numIn.focus(); });
+      numIn.addEventListener('input', () => { const v = numIn.value.replace(/\D/g, '').slice(0, 9); numIn.value = v.length > 4 ? v.slice(0, -4) + '-' + v.slice(-4) : v; });
+    }
     fm.addEventListener('submit', (e) => {
       e.preventDefault();
       const via = e.submitter ? e.submitter.value : 'wa';
@@ -162,23 +167,26 @@
       linhas.push('', 'Vi seu portfólio e gostaria de conversar.');
       const texto = linhas.join('\n');
       if (via === 'direto') {
-        const contatoEl = fm.elements.contato;
-        const contato = (d.get('contato') || '').trim();
-        if (contato.replace(/\D/g, '').length < 10 && !/\S+@\S+\.\S+/.test(contato)) {
-          erro.textContent = 'Deixe um WhatsApp com DDD ou um e-mail válido para eu conseguir responder.';
-          erro.hidden = false; contatoEl.setAttribute('aria-invalid', 'true'); contatoEl.focus();
-          return;
-        }
-        contatoEl.removeAttribute('aria-invalid');
+        const dddEl = fm.elements.ddd, numEl = fm.elements.numero, mailEl = fm.elements.email;
+        const ddd = dddEl.value.replace(/\D/g, ''), num = numEl.value.replace(/\D/g, '');
+        const email = mailEl.value.trim();
+        [dddEl, numEl, mailEl].forEach((el) => el.removeAttribute('aria-invalid'));
+        const falha = (el, txt) => { erro.textContent = txt; erro.hidden = false; el.setAttribute('aria-invalid', 'true'); el.focus(); };
+        if (!/^[1-9][1-9]$/.test(ddd)) return falha(dddEl, 'Coloque o DDD com 2 números, por exemplo 11 ou 12.');
+        if (!/^9?\d{8}$/.test(num)) return falha(numEl, 'Confira o número: são 8 ou 9 dígitos, sem o DDD.');
+        if (email && !/^\S+@\S+\.\S+$/.test(email)) return falha(mailEl, 'Confira o e-mail ou deixe o campo em branco.');
+        erro.hidden = true;
+        const contato = `(${ddd}) ${num.slice(0, -4)}-${num.slice(-4)}`;
+        const corpo = (email ? `E-mail: ${email}\n\n` : '') + msg;
         const bt = e.submitter; const rot = bt.textContent;
         bt.disabled = true; bt.textContent = 'Enviando…';
         fetch(fm.dataset.relay, { method: 'POST', body: JSON.stringify({
-          nome, empresa: emp, contato, servicos: servs.join(', '), msg, site: d.get('site') || '', t: Date.now() - t0
+          nome, empresa: emp, contato, servicos: servs.join(', '), msg: corpo, site: d.get('site') || '', t: Date.now() - t0
         }) })
           .then((r) => r.json())
           .then((r) => {
             if (!r.ok) throw new Error(r.erro || 'falha');
-            fm.innerHTML = `<div class="enviado" role="status" tabindex="-1"><img src="assets/img/fig-rock.webp" alt="" width="557" height="600"><h2 class="display">Mensagem enviada!</h2><p>Recebi no meu WhatsApp, ${nome.split(' ')[0]}. Respondo em ${contato} assim que puder.</p></div>`;
+            fm.innerHTML = `<div class="enviado" role="status" tabindex="-1"><img src="assets/img/fig-rock.webp" alt="" width="557" height="600"><h2 class="display">Mensagem enviada!</h2><p>Recebi no meu WhatsApp, ${nome.split(' ')[0]}. Respondo no WhatsApp ${contato} assim que puder.</p></div>`;
             $('.enviado', fm).focus();
           })
           .catch(() => {

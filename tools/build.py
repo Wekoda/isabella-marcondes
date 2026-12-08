@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "18"  # versão de cache dos assets
+V = "19"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
@@ -341,7 +341,14 @@ def contato():
     servs = ["Social media", "Design de posts e stories", "Estratégia e posicionamento", "Copy e landing page", "Tráfego pago", "Vaga de emprego"]
     relay = SITE.get("relay", "")
     relay_attr = f' data-relay="{relay}"' if relay else ""
-    campo_contato = """    <label class="campo"><span>Seu WhatsApp ou e-mail, para eu te responder</span><input name="contato" autocomplete="email" inputmode="email" required></label>
+    campo_contato = """    <fieldset class="campo tel">
+      <legend>Seu WhatsApp, para eu te responder</legend>
+      <div class="tel-linha">
+        <label><span class="sr">DDD</span><input name="ddd" inputmode="numeric" autocomplete="tel-area-code" maxlength="2" placeholder="DDD" aria-label="DDD" required></label>
+        <label><span class="sr">Número</span><input name="numero" inputmode="numeric" autocomplete="tel-local" maxlength="10" placeholder="99999-9999" aria-label="Número" required></label>
+      </div>
+    </fieldset>
+    <label class="campo"><span>Seu e-mail <em>(opcional)</em></span><input name="email" type="email" autocomplete="email"></label>
     <label class="hp" aria-hidden="true"><span>Não preencha</span><input name="site" tabindex="-1" autocomplete="off"></label>
 """ if relay else ""
     if relay:

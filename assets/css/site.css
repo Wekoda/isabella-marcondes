@@ -432,3 +432,13 @@ body[data-tema="papel"] { --bg: #E9E3D6; --fg: var(--tinta); --ac: var(--esmeral
 .enviado img { width: 120px; height: auto; rotate: -6deg; }
 .enviado h2 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); color: #3B1516; }
 .enviado p { margin: 0; max-width: 34ch; }
+
+.campo.tel { border: 0; margin: 0; padding: 0; min-width: 0; }
+.campo.tel legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: .35rem; }
+.tel-linha { display: grid; grid-template-columns: 5.5rem 1fr; gap: .6rem; }
+.tel-linha label { display: grid; }
+.tel-linha input { text-align: left; }
+.tel-linha input[name="ddd"] { text-align: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tel-linha input { width: 100%; min-width: 0; box-sizing: border-box; }
+.tel-linha input[name="ddd"] { padding-inline: .5rem; }
