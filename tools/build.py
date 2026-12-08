@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "14"  # versão de cache dos assets
+V = "15"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
@@ -59,7 +59,10 @@ def header(base, atual):
         cur = ' aria-current="page"' if key == atual else ""
         return f'<li><a href="{base}{href}"{cur}>{label}</a></li>'
     return f"""<header class="topo">
-  <a class="marca" href="{base}">Isabella Marcondes<span>Marketing, branding e criação</span></a>
+  <a class="marca" href="{base}" aria-label="Isabella Marcondes, página inicial">
+    <span class="marca-fig" aria-hidden="true"><img class="on" src="{base}assets/img/fig-lingua.webp" alt="" width="514" height="600"><img src="{base}assets/img/fig-rock.webp" alt="" width="557" height="600"></span>
+    <span class="marca-txt"><strong>Isabella Marcondes</strong><span>Marketing, branding e criação</span></span>
+  </a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i></i><i></i></button>
   <nav id="menu" class="menu" aria-label="Principal">
     <ul>
@@ -144,33 +147,21 @@ def home():
     out += f"""<main id="conteudo">
 <section class="hero" aria-labelledby="hero-t">
   <div class="hero-in">
-    <article class="cartao">
-      <div class="cartao-topo">
-        <div class="cartao-foto" aria-hidden="true">
-          <img class="on" src="assets/img/rosto-sorriso.webp" alt="" width="720" height="720">
-          <img src="assets/img/rosto-lingua.webp" alt="" width="720" height="720">
-          <img src="assets/img/rosto-rock.webp" alt="" width="720" height="720">
-          <img src="assets/img/rosto-selfie.webp" alt="" width="720" height="720">
-        </div>
-        <div>
-          <h1 id="hero-t" class="cartao-nome">Isabella Marcondes</h1>
-          <p class="cartao-cargo">Técnica em Marketing</p>
-        </div>
-      </div>
-      <p class="cartao-txt">Ideias com intenção. Transformo objetivos de marca em comunicação visual estratégica: posts, campanhas, copy e planejamento.</p>
-      <ul class="cartao-tags"><li>Social media</li><li>Design</li><li>Estratégia</li><li>Tráfego pago</li></ul>
+    <h1 id="hero-t" class="hero-nome display"><span>Isabella</span><span>Marcondes</span></h1>
+    <div class="hero-txt">
+      <p class="hero-lead">Ideias com intenção. Sou técnica em Marketing e transformo objetivos de marca em comunicação visual estratégica: posts, campanhas, copy e planejamento.</p>
       <div class="acoes">
-        <a class="btn btn-escuro" href="#projetos">Ver projetos</a>
-        <a class="btn btn-linha" href="contato.html">Falar comigo</a>
+        <a class="btn btn-rosa" href="#projetos">Ver projetos</a>
+        <a class="btn btn-linha-claro" href="contato.html">Falar comigo</a>
       </div>
-    </article>
+    </div>
     <div class="hero-foto">
       <div class="formas" aria-hidden="true">
         {STAR.replace('class="star"', 'class="star s-verde"')}
         {STAR.replace('class="star"', 'class="star s-rosa"')}
         <svg class="orbita" viewBox="0 0 300 120"><ellipse cx="150" cy="60" rx="146" ry="44"/><ellipse cx="150" cy="60" rx="140" ry="38"/></svg>
       </div>
-      <img class="retrato" src="assets/img/isabella-vestido.webp" alt="Isabella Marcondes de vestido, sorrindo" width="486" height="1437" fetchpriority="high">
+      <img class="retrato" src="assets/img/isabella-vestido.webp" alt="Isabella Marcondes de vestido, sorrindo" width="612" height="1500" fetchpriority="high">
       <div class="figs" aria-hidden="true">
         <span class="fig f1"><img src="assets/img/fig-lingua.webp" alt="" width="514" height="600" draggable="false"></span>
         <span class="fig f2"><img src="assets/img/fig-aranha.webp" alt="" width="558" height="700" draggable="false"></span>

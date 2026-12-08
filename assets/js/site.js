@@ -87,7 +87,7 @@
   }
 
   // rostos do cartão trocando a cada 1,5s
-  const rostos = $$('.cartao-foto img');
+  const rostos = $$('.marca-fig img');
   if (rostos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ri = 0;
     setInterval(() => {
