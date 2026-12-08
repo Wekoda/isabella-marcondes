@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "11"  # versão de cache dos assets
+V = "12"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
@@ -151,7 +151,7 @@ def home():
       <img class="retrato" src="assets/img/isabella.webp" alt="Rosto de Isabella Marcondes sorrindo" width="952" height="1000" fetchpriority="high">
       <div class="figs" aria-hidden="true">
         <span class="fig f1"><img src="assets/img/fig-lingua.webp" alt="" width="514" height="600" draggable="false"></span>
-        <span class="fig f2"><img src="assets/img/fig-selfie.webp" alt="" width="437" height="700" draggable="false"></span>
+        <span class="fig f2"><img src="assets/img/fig-aranha.webp" alt="" width="596" height="700" draggable="false"></span>
         <span class="fig f3"><img src="assets/img/fig-rock.webp" alt="" width="557" height="600" draggable="false"></span>
       </div>
       <p class="figs-dica">Arraste as figurinhas</p>
@@ -327,7 +327,7 @@ def contato():
     out += f"""<main id="conteudo" class="contato">
 <section class="cont-in">
   <div class="cont-intro">
-    <img class="cont-fig" src="assets/img/fig-selfie.webp" alt="" width="437" height="700">
+    <img class="cont-fig" src="assets/img/fig-aranha.webp" alt="" width="596" height="700">
     <h1 class="display">Vamos trabalhar juntos?</h1>
     <p>Ideias que conectam marcas a pessoas. Monte sua mensagem ao lado e envie pelo canal que preferir, ou fale direto comigo.</p>
     <ul class="canais">

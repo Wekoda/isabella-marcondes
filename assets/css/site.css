@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fig.pega { cursor: grabbing; transition: none; --s: 1.08; z-index: 5; }
 .fig.pega img { animation-play-state: paused; }
 .f1 { width: 30%; left: -22%; top: 52%; --r: -9deg; }
-.f2 { width: 22%; right: -12%; top: -6%; --r: 8deg; }
+.f2 { width: 36%; right: -24%; top: -14%; --r: 8deg; }
 .f2 img { animation-delay: -1.6s; }
 .f3 { width: 30%; right: -18%; top: 62%; --r: 6deg; }
 .f3 img { animation-delay: -3.1s; }
