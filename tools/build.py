@@ -59,7 +59,7 @@ def header(base, atual):
         cur = ' aria-current="page"' if key == atual else ""
         return f'<li><a href="{base}{href}"{cur}>{label}</a></li>'
     return f"""<header class="topo">
-  <a class="marca" href="{base}" aria-label="Isabella Marcondes, página inicial">
+  <a class="marca" href="{base}index.html" aria-label="Isabella Marcondes, página inicial">
     <span class="marca-fig" aria-hidden="true"><img class="on" src="{base}assets/img/fig-lingua.webp" alt="" width="514" height="600"><img src="{base}assets/img/fig-rock.webp" alt="" width="557" height="600"></span>
     <span class="marca-txt"><strong>Isabella Marcondes</strong><span>Marketing, branding e criação</span></span>
   </a>
