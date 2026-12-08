@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "16"  # versão de cache dos assets
+V = "17"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
@@ -136,7 +136,7 @@ def home():
     </span>
   </a>
 </li>""")
-    chips = '<button class="chip" aria-pressed="true" data-f="todos">Todos <span>6</span></button>' + "".join(
+    chips = f'<button class="chip" aria-pressed="true" data-f="todos">Todos <span>{len(PROJETOS)}</span></button>' + "".join(
         f'<button class="chip" aria-pressed="false" data-f="{k}">{n} <span>{sum(k in p["tags"] for p in PROJETOS)}</span></button>' for k, n in FILTROS)
     serv = "".join(f"""<li><a href="?f={k}#projetos" data-f="{k}">
   <h3>{E(t)}</h3><p>{E(d)}</p><span class="ver">Ver projetos de {E(FNOME[k].lower())}</span></a></li>""" for k, t, d in SERVICOS)
@@ -174,7 +174,7 @@ def home():
 <section id="projetos" class="trabalhos" aria-labelledby="proj-t">
   <div class="trab-topo">
     <h2 id="proj-t" class="display">Projetos</h2>
-    <p>Seis cases de estratégia, design e mídia. Filtre pelo que sua marca precisa.</p>
+    <p>{len(PROJETOS)} cases de estratégia, design e mídia, incluindo trabalho real para marca. Filtre pelo que sua marca precisa.</p>
   </div>
   <div class="trab-ctrl">
     <div class="chips" role="group" aria-label="Filtrar projetos por competência">{chips}</div>
@@ -212,6 +212,12 @@ def case(i):
     ant, prox = PROJETOS[(i - 1) % n], PROJETOS[(i + 1) % n]
     imgs = []
     for j, (f, alt) in enumerate(p["imgs"]):
+        if f.startswith("video:"):
+            v = f[6:]
+            imgs.append(f"""<figure class="peca peca-video">
+  <video src="../assets/video/{v}.mp4" poster="../assets/img/{v}-capa.webp" controls muted loop playsinline preload="none" aria-label="{E(alt)}"></video>
+</figure>""")
+            continue
         imgs.append(f"""<figure class="peca">
   <button class="zoom" data-full="../assets/img/{f}.webp" aria-label="Ampliar: {E(alt)}">
     <img src="../assets/img/{f}.webp" alt="{E(alt)}" loading="{'eager' if j == 0 else 'lazy'}">
@@ -251,7 +257,7 @@ def case(i):
 </section>
 
 <section class="pecas" aria-label="Peças do projeto">
-  <div class="pecas-in n{len(imgs)}">{''.join(imgs)}</div>
+  <div class="pecas-in n{min(len(imgs), 3)}">{''.join(imgs)}</div>
   <p class="dica">Clique em uma peça para ampliar.</p>
 </section>
 
@@ -297,6 +303,13 @@ def sobre():
 <section class="bloco" aria-labelledby="exp-t">
   <h2 id="exp-t" class="display">Experiência</h2>
   <ul class="exp">
+    <li class="exp-floresta">
+      <time>Trabalho real</time>
+      <h3>Social media</h3>
+      <p class="exp-c">Dora Glasses, ótica</p>
+      <p>Fotos de produto, reels e campanhas sazonais publicadas no Instagram da marca.</p>
+      <a href="projetos/dora-glasses.html">Ver o projeto</a>
+    </li>
     <li class="exp-verde">
       <time>Fev a jun 2023</time>
       <h3>Freelancer, social media e design</h3>

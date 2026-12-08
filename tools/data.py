@@ -20,6 +20,26 @@ FILTROS = [
 
 PROJETOS = [
     {
+        "slug": "dora-glasses", "k": "dora", "tema": "papel",
+        "titulo": "Um novo olhar",
+        "gancho": "Conteúdo real para o Instagram da ótica Dora Glasses: fotos de produto, reels e campanha de Natal.",
+        "cliente": "Dora Glasses, ótica", "ano": "Instagram", "contexto": "Trabalho real, publicado no perfil @doraglasses_",
+        "papel": "Social media: foto, vídeo e design",
+        "tags": ["social", "design"],
+        "desafio": "Fazer armações chamarem atenção no feed e ajudar a pessoa a se imaginar usando, sempre com a cara da marca.",
+        "fiz": "Criei fotos de produto em fundos neutros, reels curtos com as armações em movimento, um comparativo de modelos para ela e para ele e peças sazonais, como a árvore de Natal montada com óculos.",
+        "entregas": ["Fotos de produto e flat lay com a marca", "Reels de produto", "Post de Natal", "Conteúdo comparativo ela e ele"],
+        "conceito": ["Produto", "Desejo", "Consistência"],
+        "imgs": [("dora-natal", "Post de Natal da Dora Glasses: árvore montada com três armações"),
+                 ("video:dora-reel-1", "Reel Cada hora pede um novo olhar, com óculos de sol sobre fundo texturizado"),
+                 ("dora-flatlay", "Três armações sobre papel com a logo da Dora Glasses"),
+                 ("dora-ela-ele", "Post comparativo de óculos de sol para ela e para ele"),
+                 ("video:dora-reel-2", "Reel com detalhes de uma armação tartaruga"),
+                 ("dora-tartaruga", "Mão segurando duas armações tartaruga em frente ao @doraglasses_"),
+                 ("dora-dupla", "Duas armações pretas sobre fundo claro")],
+        "link": ("https://instagram.com/doraglasses_", "Ver o perfil da marca"),
+    },
+    {
         "slug": "marketing-para-noivas", "k": "noivas", "tema": "rosa",
         "titulo": "Marketing para noivas",
         "gancho": "Como lojas de noivas podem se diferenciar num mercado regional cheio de ofertas parecidas.",
