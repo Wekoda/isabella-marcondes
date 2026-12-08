@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "15"  # versão de cache dos assets
+V = "16"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
@@ -158,12 +158,11 @@ def home():
     <div class="hero-foto">
       <div class="formas" aria-hidden="true">
         {STAR.replace('class="star"', 'class="star s-verde"')}
-        {STAR.replace('class="star"', 'class="star s-rosa"')}
         <svg class="orbita" viewBox="0 0 300 120"><ellipse cx="150" cy="60" rx="146" ry="44"/><ellipse cx="150" cy="60" rx="140" ry="38"/></svg>
       </div>
-      <img class="retrato" src="assets/img/isabella-vestido.webp" alt="Isabella Marcondes de vestido, sorrindo" width="612" height="1500" fetchpriority="high">
+      <img class="retrato" src="assets/img/isabella.webp" alt="Isabella Marcondes de vestido, com a mão na cintura" width="1282" height="1764" fetchpriority="high">
       <div class="figs" aria-hidden="true">
-        <span class="fig f1"><img src="assets/img/fig-lingua.webp" alt="" width="514" height="600" draggable="false"></span>
+        <span class="fig f1">{STAR.replace('class="star"', 'class="star s-rosa"')}<img src="assets/img/fig-lingua.webp" alt="" width="514" height="600" draggable="false"></span>
         <span class="fig f2"><img src="assets/img/fig-aranha.webp" alt="" width="558" height="700" draggable="false"></span>
         <span class="fig f3"><img src="assets/img/fig-rock.webp" alt="" width="557" height="600" draggable="false"></span>
       </div>

@@ -123,13 +123,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; margin: 0 0 1.75rem; color: rgba(242,238,229,.9); }
 
 .hero-foto { grid-column: 2; grid-row: 1 / 3; align-self: end; position: relative; z-index: 2; margin-top: clamp(4rem, 9vw, 7rem); }
-.retrato { position: relative; z-index: 2; height: min(calc(100svh - 150px), 760px); width: auto; margin: 0 auto -2px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.35)); animation: sobe 1s .2s var(--ease) both; }
+.retrato { position: relative; z-index: 2; width: 100%; max-width: 470px; margin: 0 auto -2px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.35)); animation: sobe 1s .2s var(--ease) both; }
 .formas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .formas .star { position: absolute; }
-.s-verde { width: 110%; left: -5%; top: 0; animation: giro 1.4s var(--ease) both, roda 48s linear 1.4s infinite; }
-.s-rosa { width: 34%; left: -4%; top: 52%; animation: roda 26s linear infinite reverse; }
+.s-verde { width: 115%; left: -8%; top: -6%; animation: giro 1.4s var(--ease) both, roda 48s linear 1.4s infinite; }
+.fig .s-rosa { position: absolute; z-index: -1; width: 160%; left: -30%; top: 50%; translate: 0 -50%; pointer-events: none; animation: roda 26s linear infinite reverse; }
 .s-rosa path { fill: var(--rosa); }
-.orbita { position: absolute; width: 70%; left: 15%; top: 5%; fill: none; stroke: var(--papel); stroke-width: 1.6; stroke-dasharray: 26 10; animation: orbita 9s ease-in-out infinite, traco 6s linear infinite; }
+.orbita { position: absolute; width: 66%; left: 22%; top: 8%; fill: none; stroke: var(--papel); stroke-width: 1.6; stroke-dasharray: 26 10; animation: orbita 9s ease-in-out infinite, traco 6s linear infinite; }
 @keyframes roda { to { transform: rotate(360deg); } }
 @keyframes orbita { 0%, 100% { transform: rotate(-14deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.05); } }
 @keyframes traco { to { stroke-dashoffset: -360; } }
@@ -137,12 +137,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes sobe { from { translate: 0 40px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 
 .figs { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.fig { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+.fig { position: absolute; isolation: isolate; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
   transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1)); transition: transform .25s var(--ease); animation: entra .7s var(--ease) both; }
 .fig img { width: 100%; animation: flutua 5s ease-in-out infinite; pointer-events: none; }
 .fig.pega { cursor: grabbing; transition: none; --s: 1.08; z-index: 5; }
 .fig.pega img { animation-play-state: paused; }
-.f1 { width: 26%; left: -4%; top: 40%; --r: -9deg; animation-delay: .7s; }
+.f1 { width: 24%; left: -10%; top: 52%; --r: -9deg; animation-delay: .7s; }
 .f2 { width: 21%; right: -2%; top: 12%; --r: 7deg; animation-delay: .85s; }
 .f2 img { animation-delay: -1.6s; box-shadow: 0 14px 30px rgba(0,0,0,.35); border-radius: 4px; }
 .f3 { width: 26%; right: -4%; top: 58%; --r: 6deg; animation-delay: 1s; }
@@ -158,7 +158,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero-nome { font-size: 19.5vw; }
   .hero-nome span:last-child { padding-left: 0; }
   .hero-foto { grid-column: 1; grid-row: 2; margin: 1.5rem auto 0; width: min(80vw, 340px); }
-  .retrato { height: min(120vw, 520px); }
+  .retrato { max-width: 340px; }
+  .f1 { left: 2%; }
   .hero-txt { grid-row: 3; padding-top: 1.5rem; }
 }
 
