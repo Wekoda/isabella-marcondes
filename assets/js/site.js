@@ -86,6 +86,18 @@
     }
   }
 
+  // rostos do cartão trocando a cada 1,5s
+  const rostos = $$('.cartao-foto img');
+  if (rostos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ri = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      rostos[ri].classList.toggle('on', false);
+      ri = (ri + 1) % rostos.length;
+      rostos[ri].classList.toggle('on', true);
+    }, 1500);
+  }
+
   // figurinhas arrastáveis
   const dica = $('.figs-dica');
   $$('.fig').forEach((f) => {
