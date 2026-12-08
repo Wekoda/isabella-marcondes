@@ -140,6 +140,7 @@
   const fm = $('.montador');
   if (fm) {
     const erro = $('.erro', fm);
+    const t0 = Date.now();
     fm.addEventListener('submit', (e) => {
       e.preventDefault();
       const via = e.submitter ? e.submitter.value : 'wa';
@@ -160,6 +161,33 @@
       if (msg) linhas.push('', msg);
       linhas.push('', 'Vi seu portfólio e gostaria de conversar.');
       const texto = linhas.join('\n');
+      if (via === 'direto') {
+        const contatoEl = fm.elements.contato;
+        const contato = (d.get('contato') || '').trim();
+        if (contato.replace(/\D/g, '').length < 10 && !/\S+@\S+\.\S+/.test(contato)) {
+          erro.textContent = 'Deixe um WhatsApp com DDD ou um e-mail válido para eu conseguir responder.';
+          erro.hidden = false; contatoEl.setAttribute('aria-invalid', 'true'); contatoEl.focus();
+          return;
+        }
+        contatoEl.removeAttribute('aria-invalid');
+        const bt = e.submitter; const rot = bt.textContent;
+        bt.disabled = true; bt.textContent = 'Enviando…';
+        fetch(fm.dataset.relay, { method: 'POST', body: JSON.stringify({
+          nome, empresa: emp, contato, servicos: servs.join(', '), msg, site: d.get('site') || '', t: Date.now() - t0
+        }) })
+          .then((r) => r.json())
+          .then((r) => {
+            if (!r.ok) throw new Error(r.erro || 'falha');
+            fm.innerHTML = `<div class="enviado" role="status" tabindex="-1"><img src="assets/img/fig-rock.webp" alt="" width="557" height="600"><h2 class="display">Mensagem enviada!</h2><p>Recebi no meu WhatsApp, ${nome.split(' ')[0]}. Respondo em ${contato} assim que puder.</p></div>`;
+            $('.enviado', fm).focus();
+          })
+          .catch(() => {
+            bt.disabled = false; bt.textContent = rot;
+            erro.textContent = 'Não consegui enviar agora. Use o link "seu WhatsApp" logo abaixo, que abre a conversa com o texto pronto.';
+            erro.hidden = false;
+          });
+        return;
+      }
       if (via === 'email') {
         const assunto = servs.length ? `Portfólio: ${servs.join(', ')}` : 'Contato pelo portfólio';
         location.href = `mailto:${fm.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`;

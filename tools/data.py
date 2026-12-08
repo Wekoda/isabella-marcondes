@@ -7,6 +7,8 @@ SITE = {
     "wa": "5512991386327",
     "insta": "isa_marcondesvm",
     "url": "https://wekoda.github.io/isabella-marcondes/",
+    # URL do Apps Script (tools/relay/Code.gs). Vazio = formulário só abre WhatsApp/e-mail do visitante.
+    "relay": "",
 }
 
 FILTROS = [

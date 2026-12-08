@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "17"  # versão de cache dos assets
+V = "18"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
@@ -339,6 +339,21 @@ def sobre():
 def contato():
     base = ""
     servs = ["Social media", "Design de posts e stories", "Estratégia e posicionamento", "Copy e landing page", "Tráfego pago", "Vaga de emprego"]
+    relay = SITE.get("relay", "")
+    relay_attr = f' data-relay="{relay}"' if relay else ""
+    campo_contato = """    <label class="campo"><span>Seu WhatsApp ou e-mail, para eu te responder</span><input name="contato" autocomplete="email" inputmode="email" required></label>
+    <label class="hp" aria-hidden="true"><span>Não preencha</span><input name="site" tabindex="-1" autocomplete="off"></label>
+""" if relay else ""
+    if relay:
+        acoes = """    <div class="acoes">
+      <button class="btn btn-verde" type="submit" value="direto">Enviar mensagem</button>
+    </div>
+    <p class="alt">Prefere usar o seu app? Envie pelo <button class="link" type="submit" value="wa">seu WhatsApp</button> ou <button class="link" type="submit" value="email">seu e-mail</button>.</p>"""
+    else:
+        acoes = """    <div class="acoes">
+      <button class="btn btn-verde" type="submit" value="wa">Enviar pelo WhatsApp</button>
+      <button class="btn btn-linha" type="submit" value="email">Enviar por e-mail</button>
+    </div>"""
     chips = "".join(f'<label class="op"><input type="checkbox" name="servico" value="{s}"><span>{s}</span></label>' for s in servs)
     out = head("Contato · Isabella Marcondes", "Fale com Isabella Marcondes por WhatsApp, e-mail ou Instagram.", base, "contato.html", "papel")
     out += header(base, "contato")
@@ -347,26 +362,23 @@ def contato():
   <div class="cont-intro">
     <img class="cont-fig" src="assets/img/fig-aranha.webp" alt="" width="558" height="700">
     <h1 class="display">Vamos trabalhar juntos?</h1>
-    <p>Ideias que conectam marcas a pessoas. Monte sua mensagem ao lado e envie pelo canal que preferir, ou fale direto comigo.</p>
+    <p>Ideias que conectam marcas a pessoas. {"Escreva ao lado e a mensagem chega direto no meu WhatsApp, ou fale comigo pelos canais abaixo." if relay else "Monte sua mensagem ao lado e envie pelo canal que preferir, ou fale direto comigo."}</p>
     <ul class="canais">
       <li><span>E-mail</span><a href="mailto:{SITE['email']}">{SITE['email']}</a><button class="copiar" data-copiar="{SITE['email']}">Copiar</button></li>
       <li><span>WhatsApp</span><a href="{wa_link()}" target="_blank" rel="noopener">{SITE['tel']}</a><button class="copiar" data-copiar="{SITE['tel']}">Copiar</button></li>
       <li><span>Instagram</span><a href="https://instagram.com/{SITE['insta']}" target="_blank" rel="noopener">@{SITE['insta']}</a></li>
     </ul>
   </div>
-  <form class="montador" data-wa="{SITE['wa']}" data-email="{SITE['email']}" novalidate>
+  <form class="montador" data-wa="{SITE['wa']}" data-email="{SITE['email']}"{relay_attr} novalidate>
     <fieldset>
       <legend>Do que você precisa?</legend>
       <div class="ops">{chips}</div>
     </fieldset>
     <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
     <label class="campo"><span>Empresa ou marca <em>(opcional)</em></span><input name="empresa" autocomplete="organization"></label>
-    <label class="campo"><span>Conte um pouco sobre o projeto</span><textarea name="msg" rows="4" placeholder="Ex.: quero organizar o Instagram da minha loja e lançar uma campanha em março."></textarea></label>
+{campo_contato}    <label class="campo"><span>Conte um pouco sobre o projeto</span><textarea name="msg" rows="4" placeholder="Ex.: quero organizar o Instagram da minha loja e lançar uma campanha em março."></textarea></label>
     <p class="erro" role="alert" hidden></p>
-    <div class="acoes">
-      <button class="btn btn-verde" type="submit" value="wa">Enviar pelo WhatsApp</button>
-      <button class="btn btn-linha" type="submit" value="email">Enviar por e-mail</button>
-    </div>
+{acoes}
   </form>
 </section>
 </main>
