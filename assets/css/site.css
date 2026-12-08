@@ -111,7 +111,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-foto { grid-column: 2; grid-row: 1 / 3; align-self: end; position: relative; z-index: 2; margin-top: clamp(6rem, 14vw, 12rem); }
 .hero-foto img { position: relative; z-index: 2; width: 100%; max-width: 520px; margin-left: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.35)); }
 .hero-foto .star { position: absolute; z-index: 1; width: 125%; left: -12%; top: -14%; animation: giro 1.4s var(--ease) both; }
-.hero-foto .orbita { position: absolute; z-index: 3; width: 78%; left: 14%; top: 12%; fill: none; stroke: var(--papel); stroke-width: 1.6; transform: rotate(-12deg); pointer-events: none; }
+.hero-foto .orbita { position: absolute; z-index: 1; width: 92%; left: 6%; top: 4%; fill: none; stroke: var(--papel); stroke-width: 1.6; transform: rotate(-12deg); pointer-events: none; }
 .hero-foto img { animation: sobe 1s .15s var(--ease) both; }
 .hero-txt { grid-column: 1; grid-row: 2; align-self: end; padding: 2rem 0 clamp(2rem, 6vw, 4.5rem); max-width: 34rem; animation: sobe 1s .35s var(--ease) both; }
 .hero-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; margin: 0 0 1.75rem; color: rgba(242,238,229,.9); }

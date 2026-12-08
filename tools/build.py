@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "8"  # versão de cache dos assets
+V = "9"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
