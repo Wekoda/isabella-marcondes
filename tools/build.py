@@ -9,7 +9,7 @@ from data import SITE, FILTROS, PROJETOS, SERVICOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 FNOME = dict(FILTROS)
-V = "9"  # versão de cache dos assets
+V = "10"  # versão de cache dos assets
 
 STAR = '<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="{}"/></svg>'
 def star_path(n=14, r1=100, r2=56):
@@ -148,7 +148,13 @@ def home():
     <div class="hero-foto">
       {STAR}
       <svg class="orbita" viewBox="0 0 300 120" aria-hidden="true"><ellipse cx="150" cy="60" rx="146" ry="44"/><ellipse cx="150" cy="60" rx="140" ry="38"/></svg>
-      <img src="assets/img/isabella.webp" alt="Isabella Marcondes" width="1282" height="1764" fetchpriority="high">
+      <img class="retrato" src="assets/img/isabella.webp" alt="Isabella Marcondes sorrindo" width="1238" height="1200" fetchpriority="high">
+      <div class="figs" aria-hidden="true">
+        <span class="fig f1"><img src="assets/img/fig-lingua.webp" alt="" width="1002" height="700" draggable="false"></span>
+        <span class="fig f2"><img src="assets/img/fig-selfie.webp" alt="" width="437" height="700" draggable="false"></span>
+        <span class="fig f3"><img src="assets/img/fig-rock.webp" alt="" width="863" height="700" draggable="false"></span>
+      </div>
+      <p class="figs-dica">Arraste as figurinhas</p>
     </div>
     <div class="hero-txt">
       <p class="hero-lead">Ideias com intenção. Sou técnica em Marketing e transformo objetivos de marca em comunicação visual estratégica: posts, campanhas, copy e planejamento.</p>
@@ -175,7 +181,7 @@ def home():
   <ul class="projs" data-v="grade">
     {''.join(rows)}
   </ul>
-  <p class="vazio" hidden>Nenhum projeto com esse filtro.</p>
+  <div class="vazio" hidden><img src="assets/img/fig-lingua.webp" alt="" width="1002" height="700" loading="lazy"><p>Nenhum projeto com esse filtro ainda. <button class="link-btn" data-f="todos">Ver todos</button></p></div>
   <img class="preview" src="" alt="" aria-hidden="true">
 </section>
 
@@ -321,6 +327,7 @@ def contato():
     out += f"""<main id="conteudo" class="contato">
 <section class="cont-in">
   <div class="cont-intro">
+    <img class="cont-fig" src="assets/img/fig-selfie.webp" alt="" width="437" height="700">
     <h1 class="display">Vamos trabalhar juntos?</h1>
     <p>Ideias que conectam marcas a pessoas. Monte sua mensagem ao lado e envie pelo canal que preferir, ou fale direto comigo.</p>
     <ul class="canais">
@@ -353,7 +360,7 @@ def nf():
     base = "/isabella-marcondes/"
     out = head("Página não encontrada · Isabella Marcondes", "Página não encontrada.", base, "404.html")
     out += header(base, "")
-    out += f"""<main id="conteudo" class="nf"><h1 class="display">Essa página não existe</h1>
+    out += f"""<main id="conteudo" class="nf"><img class="nf-fig" src="{base}assets/img/fig-rock.webp" alt="" width="863" height="700"><h1 class="display">Essa página não existe</h1>
 <p>O link pode ter mudado. Os projetos continuam todos aqui.</p>
 <a class="btn btn-rosa" href="{base}index.html#projetos">Ver projetos</a></main>"""
     out += footer(base)

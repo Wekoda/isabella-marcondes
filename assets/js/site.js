@@ -46,6 +46,7 @@
     };
     const troca = (fn) => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) ? document.startViewTransition(fn) : fn();
     chips.forEach((c) => c.addEventListener('click', () => troca(() => filtra(c.dataset.f))));
+    $$('.vazio [data-f]').forEach((b) => b.addEventListener('click', () => troca(() => filtra(b.dataset.f))));
     $$('.serv-lista a').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault(); filtra(a.dataset.f, true);
     }));
@@ -84,6 +85,26 @@
       });
     }
   }
+
+  // figurinhas arrastáveis
+  const dica = $('.figs-dica');
+  $$('.fig').forEach((f) => {
+    let sx, sy, ox = 0, oy = 0;
+    f.addEventListener('pointerdown', (e) => {
+      f.setPointerCapture(e.pointerId);
+      sx = e.clientX - ox; sy = e.clientY - oy;
+      f.classList.add('pega');
+      if (dica) dica.classList.add('some');
+    });
+    f.addEventListener('pointermove', (e) => {
+      if (!f.classList.contains('pega')) return;
+      ox = e.clientX - sx; oy = e.clientY - sy;
+      f.style.setProperty('--x', ox + 'px'); f.style.setProperty('--y', oy + 'px');
+    });
+    const solta = () => f.classList.remove('pega');
+    f.addEventListener('pointerup', solta);
+    f.addEventListener('pointercancel', solta);
+  });
 
   // lightbox
   const lb = $('.lightbox');
