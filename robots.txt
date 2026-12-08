@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wekoda.github.io/isabella-marcondes/sitemap.xml
